@@ -163,7 +163,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 11px;
+      margin-top: 8px;
     }
     .preset-btn {
       border: 1px solid var(--border);
@@ -803,13 +803,25 @@
       .map-panel, #map { height: 56vh; min-height: 380px; }
       .brand-meta { display: none; }
     }
+    @media (max-width: 600px) {
+      .topbar { height: auto; flex-wrap: wrap; padding: 10px 14px; row-gap: 8px; }
+      .brand { width: 100%; }
+      .brand h1 { font-size: 17px; white-space: normal; line-height: 1.25; }
+      .topbar-actions { width: 100%; justify-content: flex-end; gap: 6px; }
+      .map-overlay-top { top: 10px; left: 54px; right: 10px; padding: 6px; gap: 5px; }
+      .map-ctrl-btn { font-size: 11px; padding: 4px 7px; }
+      .map-panel { height: auto; }
+      .map-legend { position: static; margin: 10px 14px 12px; min-width: 0; box-shadow: none; padding: 8px 10px; font-size: 11px; }
+      .legend-row { margin-bottom: 2px; }
+      .legend-ramp-wrap { margin-top: 5px; padding-top: 5px; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <h1 id="t-title">Wandering Safely in NYC (Manhattan)</h1>
-      <span class="brand-meta" id="t-subtitle">DatumDance · BIS 527 · 2021–2024</span>
+      <span class="brand-meta" id="t-subtitle">DatumDance · BIS 527</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="btn-ghost" id="btn-method">Methodology</button>
@@ -827,12 +839,6 @@
         <div class="section-label">
           <span id="t-lbl-trip">Trip Selection</span>
           <span id="t-snap-info" style="font-family:var(--font-mono);font-weight:500;text-transform:none;letter-spacing:0;"></span>
-        </div>
-        <div class="preset-row">
-          <button type="button" class="preset-btn active" data-preset="upper_west" id="p-upper_west">Upper West</button>
-          <button type="button" class="preset-btn" data-preset="midtown" id="p-midtown">Midtown</button>
-          <button type="button" class="preset-btn" data-preset="downtown" id="p-downtown">Downtown</button>
-          <button type="button" class="preset-btn" id="btn-random">Random OD</button>
         </div>
         <div class="od-grid">
           <div class="od-stack">
@@ -857,7 +863,13 @@
           </div>
           <button type="button" class="swap-btn" id="btn-swap" title="Swap origin and destination">⇅</button>
         </div>
-        <div class="map-hint" id="t-map-hint">Click anywhere on the Manhattan map to set Origin A and Destination B (snaps within 200 m).</div>
+        <div class="map-hint" id="t-map-hint">Click anywhere on the Manhattan map to set Origin A and Destination B (snaps within 200 m). For a quick look at example results, try the buttons below.</div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="upper_west" id="p-upper_west">Upper West</button>
+          <button type="button" class="preset-btn" data-preset="midtown" id="p-midtown">Midtown</button>
+          <button type="button" class="preset-btn" data-preset="downtown" id="p-downtown">Downtown</button>
+          <button type="button" class="preset-btn" id="btn-random">Random OD</button>
+        </div>
       </section>
 
       <!-- Time & Detour Controls -->
@@ -949,7 +961,6 @@
       <div class="toast" id="toast"></div>
 
       <div class="map-overlay-top">
-        <button type="button" class="map-ctrl-btn active" id="bm-gray">Light Canvas</button>
         <button type="button" class="map-ctrl-btn" id="bm-street">Street Map</button>
         <button type="button" class="map-ctrl-btn active" id="btn-heatmap">Street Exposure</button>
         <button type="button" class="map-ctrl-btn" id="btn-fit">Fit Route</button>
@@ -1006,12 +1017,12 @@
       const I18N = {
         en: {
           title: 'Wandering Safely in NYC (Manhattan)',
-          subtitle: 'DatumDance · BIS 527 · 2021–2024',
+          subtitle: 'DatumDance · BIS 527',
           methodBtn: 'Methodology',
           lblTrip: 'Trip Selection',
           presets: { upper_west: 'Upper West', midtown: 'Midtown', downtown: 'Downtown' },
           randomBtn: 'Random OD',
-          mapHint: 'Type any Manhattan address / intersection above, or click the map (auto-snaps to nearest intersection within 200 m).',
+          mapHint: 'Type any Manhattan address / intersection above, or click the map (auto-snaps to nearest intersection within 200 m). For a quick look at example results, try the buttons below.',
           addrPlaceholder: 'Type Manhattan address or intersection…',
           acSearching: 'Searching NYC addresses…',
           acNoMatch: 'No matching Manhattan address or intersection found.',
@@ -1064,6 +1075,7 @@
           toastOriginSet: (s, m) => `Origin A set: ${s} (snapped ${m} m). Now click Destination B.`,
           toastDestSet: (s, m) => `Destination B set: ${s} (snapped ${m} m).`,
           toastRandom: 'Sampled a new random Manhattan origin–destination pair.',
+          emptyHint: 'Choose a preset trip above, click the map, or type two Manhattan addresses to compare routes.',
           headlineSame: (slot) => `Under the current detour limit for <strong>${slot}</strong>, no alternative route achieves a lower historical exposure index than the shortest path.`,
           headlineDrop: (pct, extraM, detourPct, slot, diffAllDay) =>
             `For <strong>${slot}</strong>, the time-adjusted alternative lowers the historical exposure index by <strong>${pct}%</strong> for an extra <strong>+${extraM} m</strong> (+${detourPct}% walk).` +
@@ -1096,12 +1108,12 @@
         },
         zh: {
           title: '纽约安全漫游（曼哈顿）· 路线探索',
-          subtitle: 'DatumDance · BIS 527 · 2021–2024',
+          subtitle: 'DatumDance · BIS 527',
           methodBtn: '方法与口径',
           lblTrip: '起终点与案例选择',
           presets: { upper_west: '上西区', midtown: '中城', downtown: '下城' },
           randomBtn: '随机起终点',
-          mapHint: '可在上方直接输入曼哈顿具体地址/地标/路口，或点击地图设点（均自动吸附 200 米内最近路口）。',
+          mapHint: '可在上方直接输入曼哈顿具体地址/地标/路口，或点击地图设点（均自动吸附 200 米内最近路口）。想快速看看效果示例，可以试试下面的按钮。',
           addrPlaceholder: '输入曼哈顿地址、地标或路口名…',
           acSearching: '正在检索纽约地址…',
           acNoMatch: '未找到匹配的曼哈顿地址或路口。',
@@ -1154,6 +1166,7 @@
           toastOriginSet: (s, m) => `已设起点 A：${s}（吸附 ${m} m），请点击设置终点 B。`,
           toastDestSet: (s, m) => `已设终点 B：${s}（吸附 ${m} m）。`,
           toastRandom: '已随机抽取一组新的曼哈顿连通起终点。',
+          emptyHint: '在上方选择一条预设路线、在地图上点选，或输入两个曼哈顿地址，即可比较路线。',
           headlineSame: (slot) => `在当前绕行上限下，<strong>${slot}</strong>没有比最短路历史暴露分更低的可行备选路线。`,
           headlineDrop: (pct, extraM, detourPct, slot, diffAllDay) =>
             `在<strong>${slot}</strong>出发，时段备选路线多走 <strong>+${extraM} 米</strong>（绕行 +${detourPct}%），可将沿途历史暴露指数降低 <strong>${pct}%</strong>。` +
@@ -1518,11 +1531,11 @@
       // --- 4. App State ---
       const state = {
         lang: 'en',
-        originIdx: DEMOS.upper_west[0],
-        destIdx: DEMOS.upper_west[1],
+        originIdx: null,
+        destIdx: null,
         originCustomLabel: null,
         destCustomLabel: null,
-        activePreset: 'upper_west',
+        activePreset: null,
         pickMode: 'auto', // 'auto' | 'origin' | 'dest'
         nextAutoPick: 'origin',
         isWeekend: true,
@@ -1538,6 +1551,7 @@
         temporalCache: null,
       };
 
+      function hasOD() { return state.originIdx != null && state.destIdx != null; }
       function getSlotIdx() { return (state.isWeekend ? 4 : 0) + state.periodIdx; }
 
       // --- 5. Leaflet Map Setup ---
@@ -1623,7 +1637,11 @@
         highlightLayer.clearLayers();
         markerLayer.clearLayers();
         const plan = state.currentPlan;
-        if (!plan) return;
+        if (!plan) {
+          if (state.originIdx != null) L.marker([NODES[state.originIdx * 2 + 1], NODES[state.originIdx * 2]], { icon: makePin('A', '#1c5d99'), zIndexOffset: 500 }).addTo(markerLayer);
+          if (state.destIdx != null) L.marker([NODES[state.destIdx * 2 + 1], NODES[state.destIdx * 2]], { icon: makePin('B', '#b83b2d'), zIndexOffset: 500 }).addTo(markerLayer);
+          return;
+        }
 
         // Draw order: non-active first, active on top
         const order = ['shortest', 'all_day', 'time_adjusted'].sort((a, b) =>
@@ -1682,11 +1700,11 @@
       function renderODBox() {
         const oIn = document.getElementById('origin-input');
         const dIn = document.getElementById('dest-input');
-        if (document.activeElement !== oIn) oIn.value = state.originCustomLabel || NODE_LABELS[state.originIdx];
-        if (document.activeElement !== dIn) dIn.value = state.destCustomLabel || NODE_LABELS[state.destIdx];
-        document.getElementById('origin-meta').textContent =
+        if (document.activeElement !== oIn) oIn.value = state.originIdx == null ? '' : (state.originCustomLabel || NODE_LABELS[state.originIdx]);
+        if (document.activeElement !== dIn) dIn.value = state.destIdx == null ? '' : (state.destCustomLabel || NODE_LABELS[state.destIdx]);
+        document.getElementById('origin-meta').textContent = state.originIdx == null ? '—' :
           `Node ${NODE_IDS[state.originIdx]} · ${NODES[state.originIdx * 2 + 1].toFixed(4)}, ${NODES[state.originIdx * 2].toFixed(4)}`;
-        document.getElementById('dest-meta').textContent =
+        document.getElementById('dest-meta').textContent = state.destIdx == null ? '—' :
           `Node ${NODE_IDS[state.destIdx]} · ${NODES[state.destIdx * 2 + 1].toFixed(4)}, ${NODES[state.destIdx * 2].toFixed(4)}`;
 
         document.getElementById('pick-origin').classList.toggle('picking', state.pickMode === 'origin');
@@ -1700,7 +1718,11 @@
       function renderCards() {
         const t = I18N[state.lang];
         const plan = state.currentPlan;
-        if (!plan) return;
+        if (!plan) {
+          document.getElementById('headline-box').innerHTML = t.emptyHint;
+          document.getElementById('route-cards').innerHTML = '';
+          return;
+        }
 
         const shortExp = plan.shortest.time_exposure;
         const timeExp = plan.time_adjusted.time_exposure;
@@ -1811,6 +1833,12 @@
       }
 
       function renderTemporalChart() {
+        document.querySelector('#panel-temporal .chart-wrap').style.display = hasOD() ? '' : 'none';
+        if (!hasOD()) {
+          document.getElementById('temporal-note').innerHTML = I18N[state.lang].emptyHint;
+          if (temporalChart) { temporalChart.destroy(); temporalChart = null; }
+          return;
+        }
         if (!state.temporalCache) computeTemporalSensitivity();
         const t = I18N[state.lang];
         const { shortVals, timeVals } = state.temporalCache;
@@ -1866,7 +1894,7 @@
       // --- 10. Street Segments Table ---
       function renderSegmentsTable() {
         const plan = state.currentPlan;
-        if (!plan) return;
+        if (!plan) { document.getElementById('seg-tbody').innerHTML = ''; return; }
         const route = plan[state.activeRoute];
         const col = 5 + getSlotIdx();
 
@@ -1908,7 +1936,7 @@
 
       // --- 11. Master Recompute & Language Sync ---
       function recompute(fitBounds = false, invalidateTemporal = false) {
-        state.currentPlan = planRoutes(state.originIdx, state.destIdx, getSlotIdx(), state.detourCap);
+        state.currentPlan = hasOD() ? planRoutes(state.originIdx, state.destIdx, getSlotIdx(), state.detourCap) : null;
         state.highlightedEdge = -1;
         if (invalidateTemporal) state.temporalCache = null;
 
@@ -1961,7 +1989,6 @@
         document.getElementById('th-int').textContent = t.thInt;
         document.getElementById('th-exp').textContent = t.thExp;
         document.getElementById('t-caveat').textContent = t.caveat;
-        document.getElementById('bm-gray').textContent = t.bmGray;
         document.getElementById('bm-street').textContent = t.bmStreet;
         document.getElementById('btn-heatmap').textContent = t.btnHeatmap;
         document.getElementById('btn-fit').textContent = t.btnFit;
@@ -2102,8 +2129,8 @@
           setTimeout(() => {
             hideList();
             input.value = which === 'origin'
-              ? (state.originCustomLabel || NODE_LABELS[state.originIdx])
-              : (state.destCustomLabel || NODE_LABELS[state.destIdx]);
+              ? (state.originIdx == null ? '' : (state.originCustomLabel || NODE_LABELS[state.originIdx]))
+              : (state.destIdx == null ? '' : (state.destCustomLabel || NODE_LABELS[state.destIdx]));
           }, 160);
         });
 
@@ -2215,21 +2242,19 @@
       });
 
       // Map Controls
-      document.getElementById('bm-gray').addEventListener('click', () => {
-        if (state.basemap === 'gray') return;
-        state.basemap = 'gray';
-        map.removeLayer(streetBase);
-        grayBase.addTo(map); grayRef.addTo(map);
-        document.getElementById('bm-gray').classList.add('active');
-        document.getElementById('bm-street').classList.remove('active');
-      });
       document.getElementById('bm-street').addEventListener('click', () => {
-        if (state.basemap === 'street') return;
-        state.basemap = 'street';
-        map.removeLayer(grayBase); map.removeLayer(grayRef);
-        streetBase.addTo(map);
-        document.getElementById('bm-street').classList.add('active');
-        document.getElementById('bm-gray').classList.remove('active');
+        const btn = document.getElementById('bm-street');
+        if (state.basemap === 'street') {
+          state.basemap = 'gray';
+          map.removeLayer(streetBase);
+          grayBase.addTo(map); grayRef.addTo(map);
+          btn.classList.remove('active');
+        } else {
+          state.basemap = 'street';
+          map.removeLayer(grayBase); map.removeLayer(grayRef);
+          streetBase.addTo(map);
+          btn.classList.add('active');
+        }
       });
       document.getElementById('btn-heatmap').addEventListener('click', () => {
         state.showHeatmap = !state.showHeatmap;
